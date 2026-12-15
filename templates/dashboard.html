@@ -29,18 +29,20 @@
             ClimateShield
         </a>
 
-        <div class="d-flex align-items-center gap-2">
-            <span class="text-white medium d-none d-inline">
+        <div class="user-menu">
+            <span class="user-name">
                 {{ user_name }}
             </span>
 
-            <a class="btn btn-outline-light btn-sm" href="/">
-                Home
-            </a>
+            <div class="user-actions">
+                <a class="btn btn-outline-light btn-sm" href="/">
+                    Home
+                </a>
 
-            <a class="btn btn-light btn-sm" href="/logout">
-                Logout
-            </a>
+                <a class="btn btn-light btn-sm btn-logout" href="/logout">
+                    Logout
+                </a>
+            </div>
         </div>
     </div>
 </nav>
@@ -96,7 +98,7 @@
                     <button
                         type="button"
                         id="gpsButton"
-                        class="btn btn-secondary"
+                        class="btn btn-danger"
                     >
                         Use GPS
                     </button>
@@ -137,6 +139,71 @@
         <p id="status" class="text-muted mt-3 mb-0">
             Search a location or use GPS to begin.
         </p>
+    </section>
+
+    <section class="card shadow-sm p-4 mt-4">
+        <h2 class="h4 mb-3">
+            Saved Locations
+        </h2>
+
+        {% if saved_locations %}
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th scope="col" style="width: 60px;">#</th>
+                        <th scope="col">Location</th>
+                        <th scope="col">Latitude</th>
+                        <th scope="col">Longitude</th>
+                        <th scope="col" class="text-end">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for loc in saved_locations %}
+                    <tr class="saved-row">
+                        <td class="fw-bold text-muted">
+                            {{ loop.index }}
+                        </td>
+
+                        <td class="fw-semibold">
+                            {{ loc.location_name }}
+                        </td>
+
+                        <td class="text-muted">
+                            {{ "%.4f"|format(loc.latitude) }}
+                        </td>
+
+                        <td class="text-muted">
+                            {{ "%.4f"|format(loc.longitude) }}
+                        </td>
+
+                        <td class="text-end">
+                            <button
+                                type="button"
+                                class="btn btn-danger btn-sm btn-check-risk"
+                                data-name="{{ loc.location_name }}"
+                                data-lat="{{ loc.latitude }}"
+                                data-lon="{{ loc.longitude }}"
+                            >
+                                Check Risk
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <p class="text-muted mb-0">
+            No saved locations yet. Search a location and click
+            “Save Location” to add one.
+        </p>
+
+        {% endif %}
     </section>
 
     <section id="result" class="d-none mt-4">
