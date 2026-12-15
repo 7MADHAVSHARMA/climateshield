@@ -15,9 +15,13 @@
         rel="stylesheet"
         href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
     >
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="icon" href="data:,">
 </head>
 
-<body class="bg-light">
+<body>
 
 <nav class="navbar navbar-dark bg-primary">
     <div class="container">
@@ -25,72 +29,195 @@
             ClimateShield
         </a>
 
-        <div>
-            <button
-                type="button"
-                id="alertToggle"
-                class="btn btn-light btn-sm"
-                onclick="enableAlerts()"
-            >
-                Enable Email Alerts
-            </button>
+        <div class="d-flex align-items-center gap-2">
+            <span class="text-white small d-none d-md-inline">
+                {{ user_name }}
+            </span>
 
-            <a class="btn btn-outline-light btn-sm" href="/logout">
+            <a class="btn btn-outline-light btn-sm" href="/">
+                Home
+            </a>
+
+            <a class="btn btn-light btn-sm" href="/logout">
                 Logout
             </a>
         </div>
     </div>
 </nav>
 
+<header class="bg-success text-white text-center py-4">
+    <div class="container">
+        <h1 class="h3 fw-bold mb-1">
+            Your Climate Risk Dashboard
+        </h1>
+
+        <p class="mb-0">
+            Search a location, check live risk, and save it for email alerts.
+        </p>
+    </div>
+</header>
+
 <main class="container my-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
 
-            <div class="card shadow-sm">
-                <div class="card-body p-4">
-                    <h2 class="h4 mb-3">
-                        Welcome, {{ user_name }}
-                    </h2>
+    <section class="card shadow-sm p-4">
+        <h2 class="h4 mb-3">
+            Check and Save Climate Risk
+        </h2>
 
-                    <p class="text-muted">
-                        Logged in as: {{ user_email }}
-                    </p>
-
-                    <div class="alert alert-info">
-                        Enable email alerts and save a location to receive
-                        climate-risk notifications when High or Severe risk
-                        is detected.
-                    </div>
-
-                    <div class="mb-3">
-                        <label class="form-label">
-                            Search and Save Location
-                        </label>
-
-                        <input
-                            type="text"
-                            id="place"
-                            class="form-control"
-                            value=""
-                        >
-                    </div>
-
-                    <button
-                        class="btn btn-success w-100"
-                        onclick="searchAndSave()"
+        <div class="position-relative">
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <input
+                        type="text"
+                        id="place"
+                        class="form-control"
+                        placeholder="Search location"
+                        autocomplete="off"
                     >
-                        Search and Save Location
-                    </button>
 
-                    <p id="status" class="mt-3 mb-0 text-muted">
-                      Search location and save it for climate alerts.
-                        </p>
+                    <div
+                        id="suggestions"
+                        class="list-group position-absolute w-100 mt-1 shadow"
+                        style="z-index: 1050; display: none;"
+                    ></div>
+                </div>
+
+                <div class="col-md-3 d-grid">
+                    <button
+                        type="button"
+                        id="searchButton"
+                        class="btn btn-success"
+                    >
+                        Search
+                    </button>
+                </div>
+
+                <div class="col-md-3 d-grid">
+                    <button
+                        type="button"
+                        id="gpsButton"
+                        class="btn btn-secondary"
+                    >
+                        Use GPS
+                    </button>
+                </div>
+
+                <div class="col-md-6 d-grid">
+                    <button
+                        type="button"
+                        id="saveButton"
+                        class="btn btn-primary"
+                    >
+                        Save Location
+                    </button>
+                </div>
+
+                <div class="col-md-6 d-grid">
+                    <button
+                        type="button"
+                        id="alertsButton"
+                        class="btn btn-outline-success"
+                    >
+                        Enable Email Alerts
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="loading" class="loading-area d-none">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+
+            <p class="mt-3 mb-0 loading-text">
+                Analyzing climate conditions...
+            </p>
+        </div>
+
+        <p id="status" class="text-muted mt-3 mb-0">
+            Search a location or use GPS to begin.
+        </p>
+    </section>
+
+    <section id="result" class="d-none mt-4">
+
+        <div class="row g-4">
+
+            <div class="col-lg-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h2 id="location" class="h4"></h2>
+
+                        <p id="time" class="text-muted"></p>
+
+                        <div
+                            id="level"
+                            class="badge rounded-pill fs-6 p-2 mb-3"
+                        >
+                            LOW
+                        </div>
+
+                        <div class="weather-icon-area text-center my-3">
+                            <span id="weatherIcon" class="weather-icon">🌍</span>
+                        </div>
+
+                        <div id="metrics"></div>
+
+                        <div id="airQuality" class="mt-3 text-muted"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h2 class="h4">
+                            Safety Guidance
+                        </h2>
+
+                        <ul
+                            id="guidance"
+                            class="list-group list-group-flush"
+                        ></ul>
+                    </div>
                 </div>
             </div>
 
         </div>
-    </div>
+
+        <div class="card shadow-sm my-4">
+            <div class="card-body">
+                <h2 class="h4">
+                    Detected Climate Risks
+                </h2>
+
+                <div id="riskCards" class="row g-3 mt-2"></div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h2 class="h4">
+                    Location Map
+                </h2>
+
+                <div id="map"></div>
+            </div>
+        </div>
+
+    </section>
+
 </main>
+
+<footer class="bg-light text-center text-muted py-4 mt-5">
+    <div class="container">
+        Educational prototype. Follow official local emergency advisories.
+    </div>
+</footer>
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+></script>
 
 <script
     src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
