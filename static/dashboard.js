@@ -12,7 +12,34 @@ document.addEventListener("DOMContentLoaded", function () {
     const saveButton = document.getElementById("saveButton");
     const alertsButton = document.getElementById("alertsButton");
     const placeInput = document.getElementById("place");
+    document.querySelectorAll(".btn-check-risk").forEach(function (button) {
+    button.addEventListener("click", function () {
+        const name = button.dataset.name;
+        const latitude = parseFloat(button.dataset.lat);
+        const longitude = parseFloat(button.dataset.lon);
 
+        savedLatitude = latitude;
+        savedLongitude = longitude;
+        savedLocationName = name;
+
+        const placeInput = document.getElementById("place");
+
+        if (placeInput) {
+            placeInput.value = name;
+        }
+
+        loadRisk(latitude, longitude, name);
+
+        const resultSection = document.getElementById("result");
+
+        if (resultSection) {
+            resultSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }
+    });
+});
     if (searchButton) {
         searchButton.addEventListener("click", function () {
             searchPlace(true);
