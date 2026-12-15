@@ -50,15 +50,15 @@ main {
 }
 
 #gpsButton {
-    background-color: #dc3545;
-    border-color: #dc3545;
-    color: #ffffff;
+    background-color: #dc3545 !important;
+    border-color: #dc3545 !important;
+    color: #ffffff !important;
 }
 
 #gpsButton:hover {
-    background-color: #b02a37;
-    border-color: #b02a37;
-    color: #ffffff;
+    background-color: #b02a37 !important;
+    border-color: #b02a37 !important;
+    color: #ffffff !important;
 }
 
 #suggestions {
