@@ -146,7 +146,16 @@ def dashboard():
         user_name=session.get("user_name"),
         user_email=email
     )
+     if "user_id" not in session:
+        return redirect("/login")
 
+     saved = get_saved_locations(session["user_id"])
+
+     return render_template(
+        "dashboard.html",
+        user_name=session.get("user_name", "User"),
+        saved_locations=saved
+     )
 
 @app.route("/enable-alerts", methods=["POST"])
 def enable_alerts():
