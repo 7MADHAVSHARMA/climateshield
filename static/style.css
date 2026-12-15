@@ -11,7 +11,7 @@ body {
 }
 
 header {
-    background: linear-gradient(135deg, #16a34a, #15803d);
+    background: linear-gradient(135deg, #f97316, #ea580c);
 }
 
 main {
@@ -40,13 +40,13 @@ main {
 }
 
 #searchButton {
-    background-color: #16a34a;
-    border-color: #16a34a;
+    background-color: #f97316;
+    border-color: #f97316;
 }
 
 #searchButton:hover {
-    background-color: #15803d;
-    border-color: #15803d;
+    background-color: #ea580c;
+    border-color: #ea580c;
 }
 
 #gpsButton {
@@ -76,7 +76,7 @@ main {
 }
 
 #suggestions .list-group-item:hover {
-    background-color: #f1f5f9;
+    background-color: #fff7ed;
 }
 
 #suggestions .list-group-item:last-child {
@@ -154,7 +154,7 @@ main {
 }
 
 #airQuality {
-    background-color: #f1f5f9;
+    background-color: #fff7ed;
     border-radius: 10px;
     padding: 12px;
     font-size: 0.95rem;
@@ -198,6 +198,53 @@ main {
 
 footer {
     background-color: #f1f5f9;
+}
+
+/* Orange theme overrides */
+
+.navbar.bg-primary {
+    background-color: #ea580c !important;
+}
+
+.btn-success {
+    background-color: #f97316 !important;
+    border-color: #f97316 !important;
+}
+
+.btn-success:hover {
+    background-color: #ea580c !important;
+    border-color: #ea580c !important;
+}
+
+.btn-outline-success {
+    color: #ea580c !important;
+    border-color: #ea580c !important;
+}
+
+.btn-outline-success:hover {
+    background-color: #ea580c !important;
+    border-color: #ea580c !important;
+    color: #ffffff !important;
+}
+
+.bg-success {
+    background-color: #ea580c !important;
+}
+
+.text-success {
+    color: #ea580c !important;
+}
+
+.border-success {
+    border-color: #ea580c !important;
+}
+
+a {
+    color: #ea580c;
+}
+
+a:hover {
+    color: #c2410c;
 }
 
 /* Animations */
