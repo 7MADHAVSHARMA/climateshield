@@ -354,4 +354,79 @@ a:hover {
     #map {
         height: 300px;
     }
- 
+ /* Username hover menu */
+
+.user-menu {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-bottom: 8px;
+}
+
+.user-name {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.12);
+    transition: background 0.25s ease;
+}
+
+.user-menu:hover .user-name {
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.user-actions {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0.25s ease;
+    z-index: 1100;
+}
+
+.user-menu:hover .user-actions,
+.user-menu:focus-within .user-actions {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Saved location rows */
+
+.saved-row {
+    transition: background 0.2s ease;
+}
+
+.saved-row:hover {
+    background-color: #fff7ed;
+}
+
+.btn-check-risk {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 6px 14px;
+    background: linear-gradient(135deg, #ff4500, #cc3700);
+    border: none;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.btn-check-risk:hover {
+    background: linear-gradient(135deg, #e63e00, #a82d00);
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(255, 69, 0, 0.35);
+}
